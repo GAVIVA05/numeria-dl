@@ -28,7 +28,7 @@ function Shell() {
           <button className="lg:hidden" onClick={() => setAbierto(false)} aria-label="Cerrar menú"><X className="size-5" /></button>
         </div>
         <nav className="flex-1 space-y-1 overflow-y-auto" onClick={() => setAbierto(false)}>
-          <Link to="/app" activeOptions={{ exact: true }} className={navCls} activeProps={activeCls}><LayoutDashboard className="size-4" /> Panel principal</Link>
+          <Link to="/app" activeOptions={{ exact: true }} className={navCls} activeProps={activeCls}><LayoutDashboard className="size-4" /> Inicio</Link>
           <p className="px-3 pb-1 pt-4 text-xs uppercase tracking-wider text-sidebar-foreground/50">Módulos</p>
           {MODULOS.map((m) => (
             <Link key={m.slug} to="/app/$modulo" params={{ modulo: m.slug }} className={navCls} activeProps={activeCls}>

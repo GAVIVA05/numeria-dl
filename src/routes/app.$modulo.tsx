@@ -1,6 +1,6 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { useState } from "react";
-import { Plus, Search, Download, Pencil, Trash2 } from "lucide-react";
+import { Plus, Search, Download, Pencil, Trash2, Eye } from "lucide-react";
 import { MODULOS } from "@/lib/modulos";
 import { useEmpresas, type Empresa } from "@/lib/empresas";
 import { Campo } from "./index";
@@ -61,18 +61,23 @@ function Generico({ columnas }: { columnas: string[] }) {
   );
 }
 
-const VACIA: Omit<Empresa, "id"> = { razonSocial: "", nit: "", dv: "", direccion: "", ciudad: "", moneda: "COP", periodoInicio: "", periodoFin: "", regimen: "Responsable de IVA", decimales: 2 };
+const VACIA: Omit<Empresa, "id"> = { razonSocial: "", nit: "", dv: "", direccion: "", ciudad: "", telefono: "", correo: "", actividadEconomica: "", moneda: "COP", periodoInicio: "", periodoFin: "", regimen: "Responsable de IVA", decimales: 2 };
 
 function Empresas() {
-  const { empresas, guardar, eliminar } = useEmpresas();
+  const { empresas, activa, guardar, eliminar, setActiva, cargarDemo } = useEmpresas();
   const [f, setF] = useState("");
   const [form, setForm] = useState<Empresa | null>(null);
-  const lista = empresas.filter((e) => (e.razonSocial + e.nit).toLowerCase().includes(f.toLowerCase()));
+  const [ver, setVer] = useState<Empresa | null>(null);
+  const lista = empresas.filter((e) => (e.razonSocial + e.nit + e.ciudad).toLowerCase().includes(f.toLowerCase()));
   const set = (k: keyof Empresa, v: string | number) => setForm((p) => (p ? { ...p, [k]: v } : p));
 
   return (
     <div className="space-y-4">
-      <Barra filtro={f} setFiltro={setF} onNuevo={() => setForm({ id: crypto.randomUUID(), ...VACIA })} />
+      <Barra filtro={f} setFiltro={setF} onNuevo={() => { setVer(null); setForm({ id: crypto.randomUUID(), ...VACIA }); }} />
+      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-dashed bg-secondary/50 p-3 text-sm">
+        <span className="text-muted-foreground">Modo de prueba: los datos se guardan solo en este navegador y pueden perderse.</span>
+        <button className="btn-outline ml-auto" onClick={cargarDemo}>Cargar empresas de demostración</button>
+      </div>
       {form && (
         <form
           className="space-y-5 rounded-2xl border bg-card p-5 shadow-card"
@@ -87,6 +92,9 @@ function Empresas() {
             </div>
             <div className="sm:col-span-2"><Campo label="Dirección"><input className="input" value={form.direccion} onChange={(e) => set("direccion", e.target.value)} /></Campo></div>
             <Campo label="Ciudad"><input className="input" value={form.ciudad} onChange={(e) => set("ciudad", e.target.value)} /></Campo>
+            <Campo label="Teléfono"><input type="tel" className="input" value={form.telefono} onChange={(e) => set("telefono", e.target.value)} /></Campo>
+            <Campo label="Correo electrónico"><input type="email" className="input" value={form.correo} onChange={(e) => set("correo", e.target.value)} /></Campo>
+            <Campo label="Actividad económica (CIIU)"><input className="input" placeholder="Ej.: 4711 - Comercio al por menor" value={form.actividadEconomica} onChange={(e) => set("actividadEconomica", e.target.value)} /></Campo>
           </div>
           <h2 className="font-semibold">Configuración contable</h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -102,20 +110,39 @@ function Empresas() {
           </div>
         </form>
       )}
+      {ver && !form && (
+        <div className="rounded-2xl border bg-card p-5 shadow-card">
+          <div className="flex items-start justify-between gap-3">
+            <h2 className="font-semibold">{ver.razonSocial}{ver.demo && <span className="ml-2 rounded bg-accent px-2 py-0.5 text-xs text-accent-foreground">Demostración</span>}</h2>
+            <button className="btn-outline" onClick={() => setVer(null)}>Cerrar</button>
+          </div>
+          <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
+            {([["NIT", `${ver.nit}-${ver.dv}`], ["Dirección", ver.direccion], ["Ciudad", ver.ciudad], ["Teléfono", ver.telefono], ["Correo", ver.correo], ["Actividad económica", ver.actividadEconomica], ["Periodo contable", `${ver.periodoInicio} → ${ver.periodoFin}`], ["Moneda", ver.moneda], ["Régimen", ver.regimen]] as const).map(([k, v]) => (
+              <div key={k}><dt className="text-muted-foreground">{k}</dt><dd className="font-medium">{v || "—"}</dd></div>
+            ))}
+          </dl>
+        </div>
+      )}
       <div className="overflow-x-auto rounded-2xl border bg-card shadow-card">
         <table className="tabla">
-          <thead><tr><th>Razón social</th><th>NIT</th><th>Ciudad</th><th>Moneda</th><th>Periodo</th><th></th></tr></thead>
+          <thead><tr><th>Razón social</th><th>NIT</th><th>Ciudad</th><th>Teléfono</th><th>Periodo</th><th></th></tr></thead>
           <tbody>
             {lista.length === 0 && <tr><td colSpan={6} className="py-12 text-center text-muted-foreground">No hay empresas registradas.</td></tr>}
-            {lista.map((e) => (
-              <tr key={e.id}>
-                <td className="font-medium">{e.razonSocial}</td><td>{e.nit}-{e.dv}</td><td>{e.ciudad}</td><td>{e.moneda}</td><td className="whitespace-nowrap">{e.periodoInicio} → {e.periodoFin}</td>
-                <td className="whitespace-nowrap text-right">
-                  <button className="p-1.5 text-muted-foreground hover:text-primary" aria-label="Editar" onClick={() => setForm(e)}><Pencil className="size-4" /></button>
-                  <button className="p-1.5 text-muted-foreground hover:text-destructive" aria-label="Eliminar" onClick={() => confirm(`¿Eliminar ${e.razonSocial}?`) && eliminar(e.id)}><Trash2 className="size-4" /></button>
-                </td>
-              </tr>
-            ))}
+            {lista.map((e) => {
+              const esActiva = activa?.id === e.id;
+              return (
+                <tr key={e.id}>
+                  <td className="font-medium">{e.razonSocial}{e.demo && <span className="ml-2 rounded bg-accent px-1.5 py-0.5 text-xs text-accent-foreground">Demo</span>}</td>
+                  <td>{e.nit}-{e.dv}</td><td>{e.ciudad}</td><td>{e.telefono}</td><td className="whitespace-nowrap">{e.periodoInicio} → {e.periodoFin}</td>
+                  <td className="whitespace-nowrap text-right">
+                    <button className={esActiva ? "btn-primary py-1 text-xs" : "btn-outline py-1 text-xs"} onClick={() => setActiva(e.id)} disabled={esActiva}>{esActiva ? "Activa" : "Seleccionar"}</button>
+                    <button className="p-1.5 text-muted-foreground hover:text-primary" aria-label="Consultar" onClick={() => { setForm(null); setVer(e); }}><Eye className="size-4" /></button>
+                    <button className="p-1.5 text-muted-foreground hover:text-primary" aria-label="Editar" onClick={() => { setVer(null); setForm(e); }}><Pencil className="size-4" /></button>
+                    <button className="p-1.5 text-muted-foreground hover:text-destructive" aria-label="Eliminar" onClick={() => confirm(`¿Eliminar ${e.razonSocial}?`) && eliminar(e.id)}><Trash2 className="size-4" /></button>
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>

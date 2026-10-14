@@ -13,21 +13,29 @@ const INDICADORES = [
 ];
 
 function Panel() {
-  const { activa } = useEmpresas();
+  const { activa, empresas, setActiva } = useEmpresas();
   if (!activa)
     return (
       <div className="mx-auto mt-12 max-w-md rounded-2xl border bg-card p-8 text-center shadow-card">
         <Building2 className="mx-auto size-10 text-primary" />
         <h1 className="mt-4 text-xl font-semibold">Bienvenida a Conta DafLu</h1>
-        <p className="mt-2 text-sm text-muted-foreground">Registra tu primera empresa para empezar a ver su resumen.</p>
-        <Link to="/app/$modulo" params={{ modulo: "empresas" }} className="btn-primary mt-6 inline-flex">Registrar empresa</Link>
+        <p className="mt-2 text-sm text-muted-foreground">Registra tu primera empresa o carga las de demostración para empezar.</p>
+        <Link to="/app/$modulo" params={{ modulo: "empresas" }} className="btn-primary mt-6 inline-flex">Ir a Empresas</Link>
       </div>
     );
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold">{activa.razonSocial}</h1>
-        <p className="text-sm text-muted-foreground">NIT {activa.nit}-{activa.dv} · Periodo {activa.periodoInicio} a {activa.periodoFin} · {activa.moneda}</p>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold">{activa.razonSocial}{activa.demo && <span className="ml-2 rounded bg-accent px-2 py-0.5 align-middle text-xs text-accent-foreground">Demostración</span>}</h1>
+          <p className="text-sm text-muted-foreground">NIT {activa.nit}-{activa.dv} · Periodo {activa.periodoInicio} a {activa.periodoFin} · {activa.moneda}</p>
+        </div>
+        <label className="text-sm">
+          <span className="mb-1 block text-muted-foreground">Empresa activa</span>
+          <select className="input min-w-56" value={activa.id} onChange={(e) => setActiva(e.target.value)}>
+            {empresas.map((e) => <option key={e.id} value={e.id}>{e.razonSocial}</option>)}
+          </select>
+        </label>
       </div>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {INDICADORES.map((i) => (

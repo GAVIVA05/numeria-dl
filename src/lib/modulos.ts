@@ -9,7 +9,7 @@ export const MODULOS: Modulo[] = [
   { slug: "empresas", nombre: "Empresas", icono: Building2, descripcion: "Empresas registradas y su configuración.", columnas: [] },
   { slug: "plan-de-cuentas", nombre: "Plan de cuentas", icono: ListTree, descripcion: "Catálogo de cuentas por empresa (estructura PUC).", columnas: ["Código", "Nombre", "Naturaleza", "Nivel", "Estado"] },
   { slug: "terceros", nombre: "Terceros", icono: Users, descripcion: "Clientes, proveedores, empleados y otros terceros.", columnas: ["Identificación", "Nombre", "Tipo", "Ciudad", "Estado"] },
-  { slug: "comprobantes", nombre: "Comprobantes contables", icono: FileText, descripcion: "Registro de comprobantes y movimientos contables.", columnas: ["Número", "Tipo", "Fecha", "Tercero", "Estado"] },
+  { slug: "comprobantes", nombre: "Comprobantes", icono: FileText, descripcion: "Registro de comprobantes y movimientos contables.", columnas: ["Número", "Tipo", "Fecha", "Tercero", "Estado"] },
   { slug: "compras", nombre: "Compras", icono: ShoppingCart, descripcion: "Registro de compras y cuentas por pagar.", columnas: ["Documento", "Fecha", "Proveedor", "Valor", "Estado"] },
   { slug: "ventas", nombre: "Ventas", icono: Receipt, descripcion: "Registro de ventas y cuentas por cobrar.", columnas: ["Documento", "Fecha", "Cliente", "Valor", "Estado"] },
   { slug: "inventario", nombre: "Inventario", icono: Package, descripcion: "Productos, bodegas y movimientos de inventario.", columnas: ["Código", "Producto", "Bodega", "Existencia", "Unidad"] },
