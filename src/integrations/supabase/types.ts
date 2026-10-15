@@ -14,16 +14,202 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      empresa_miembros: {
+        Row: {
+          created_at: string
+          empresa_id: string
+          id: string
+          perfil: Database["public"]["Enums"]["perfil_empresa"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          empresa_id: string
+          id?: string
+          perfil: Database["public"]["Enums"]["perfil_empresa"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          empresa_id?: string
+          id?: string
+          perfil?: Database["public"]["Enums"]["perfil_empresa"]
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "empresa_miembros_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      empresas: {
+        Row: {
+          actividad_economica: string
+          ciudad: string
+          correo: string
+          created_at: string
+          created_by: string
+          decimales: number
+          demo: boolean
+          direccion: string
+          dv: string
+          id: string
+          moneda: string
+          nit: string
+          periodo_fin: string
+          periodo_inicio: string
+          razon_social: string
+          regimen: string
+          telefono: string
+          updated_at: string
+        }
+        Insert: {
+          actividad_economica?: string
+          ciudad?: string
+          correo?: string
+          created_at?: string
+          created_by?: string
+          decimales?: number
+          demo?: boolean
+          direccion?: string
+          dv: string
+          id?: string
+          moneda?: string
+          nit: string
+          periodo_fin: string
+          periodo_inicio: string
+          razon_social: string
+          regimen?: string
+          telefono?: string
+          updated_at?: string
+        }
+        Update: {
+          actividad_economica?: string
+          ciudad?: string
+          correo?: string
+          created_at?: string
+          created_by?: string
+          decimales?: number
+          demo?: boolean
+          direccion?: string
+          dv?: string
+          id?: string
+          moneda?: string
+          nit?: string
+          periodo_fin?: string
+          periodo_inicio?: string
+          razon_social?: string
+          regimen?: string
+          telefono?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      invitaciones: {
+        Row: {
+          aceptada_en: string | null
+          created_at: string
+          email: string
+          empresa_id: string
+          expira_en: string
+          id: string
+          invitada_por: string
+          perfil: Database["public"]["Enums"]["perfil_empresa"]
+          revocada: boolean
+        }
+        Insert: {
+          aceptada_en?: string | null
+          created_at?: string
+          email: string
+          empresa_id: string
+          expira_en?: string
+          id?: string
+          invitada_por?: string
+          perfil: Database["public"]["Enums"]["perfil_empresa"]
+          revocada?: boolean
+        }
+        Update: {
+          aceptada_en?: string | null
+          created_at?: string
+          email?: string
+          empresa_id?: string
+          expira_en?: string
+          id?: string
+          invitada_por?: string
+          perfil?: Database["public"]["Enums"]["perfil_empresa"]
+          revocada?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "invitaciones_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          nombre: string | null
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id: string
+          nombre?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          nombre?: string | null
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      aceptar_invitaciones: { Args: never; Returns: number }
+      es_miembro: { Args: { _empresa_id: string }; Returns: boolean }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin"
+      perfil_empresa: "contador" | "revisor_fiscal"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +336,9 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin"],
+      perfil_empresa: ["contador", "revisor_fiscal"],
+    },
   },
 } as const
