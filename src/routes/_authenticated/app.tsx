@@ -3,9 +3,9 @@ import { useState } from "react";
 import { LayoutDashboard, Menu, X, LogOut } from "lucide-react";
 import { EmpresasProvider, useEmpresas } from "@/lib/empresas";
 import { MODULOS } from "@/lib/modulos";
-import { Logo } from "./index";
+import { Logo } from "../index";
 
-export const Route = createFileRoute("/app")({
+export const Route = createFileRoute("/_authenticated/app")({
   head: () => ({ meta: [{ title: "Panel · Conta DafLu" }, { name: "description", content: "Panel contable multiempresa." }] }),
   component: () => (
     <EmpresasProvider>

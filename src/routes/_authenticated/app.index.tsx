@@ -3,7 +3,7 @@ import { TrendingUp, Wallet, Scale, PiggyBank, Building2 } from "lucide-react";
 import { useEmpresas } from "@/lib/empresas";
 import { MODULOS } from "@/lib/modulos";
 
-export const Route = createFileRoute("/app/")({ component: Panel });
+export const Route = createFileRoute("/_authenticated/app/")({ component: Panel });
 
 const INDICADORES = [
   { nombre: "Activos totales", icono: Wallet },

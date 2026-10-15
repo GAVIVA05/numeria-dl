@@ -3,9 +3,9 @@ import { useState } from "react";
 import { Plus, Search, Download, Pencil, Trash2, Eye } from "lucide-react";
 import { MODULOS } from "@/lib/modulos";
 import { useEmpresas, type Empresa } from "@/lib/empresas";
-import { Campo } from "./index";
+import { Campo } from "../index";
 
-export const Route = createFileRoute("/app/$modulo")({
+export const Route = createFileRoute("/_authenticated/app/$modulo")({
   loader: ({ params }) => {
     const m = MODULOS.find((x) => x.slug === params.modulo);
     if (!m) throw notFound();
@@ -64,7 +64,7 @@ function Generico({ columnas }: { columnas: string[] }) {
 const VACIA: Omit<Empresa, "id"> = { razonSocial: "", nit: "", dv: "", direccion: "", ciudad: "", telefono: "", correo: "", actividadEconomica: "", moneda: "COP", periodoInicio: "", periodoFin: "", regimen: "Responsable de IVA", decimales: 2 };
 
 function Empresas() {
-  const { empresas, activa, guardar, eliminar, setActiva, cargarDemo } = useEmpresas();
+  const { empresas, activa, guardar, eliminar, setActiva, cargarDemo, esAdmin, error, cargando } = useEmpresas();
   const [f, setF] = useState("");
   const [form, setForm] = useState<Empresa | null>(null);
   const [ver, setVer] = useState<Empresa | null>(null);
@@ -73,15 +73,20 @@ function Empresas() {
 
   return (
     <div className="space-y-4">
-      <Barra filtro={f} setFiltro={setF} onNuevo={() => { setVer(null); setForm({ id: crypto.randomUUID(), ...VACIA }); }} />
-      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-dashed bg-secondary/50 p-3 text-sm">
-        <span className="text-muted-foreground">Modo de prueba: los datos se guardan solo en este navegador y pueden perderse.</span>
-        <button className="btn-outline ml-auto" onClick={cargarDemo}>Cargar empresas de demostración</button>
-      </div>
+      <Barra filtro={f} setFiltro={setF} onNuevo={esAdmin ? () => { setVer(null); setForm({ id: "", nueva: true, ...VACIA }); } : undefined} />
+      {error && <p className="rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive">{error}</p>}
+      {esAdmin ? (
+        <div className="flex flex-wrap items-center gap-3 rounded-xl border border-dashed bg-secondary/50 p-3 text-sm">
+          <span className="text-muted-foreground">Etapa de prueba: no registres información contable real todavía.</span>
+          <button className="btn-outline ml-auto" onClick={cargarDemo}>Cargar empresas de demostración</button>
+        </div>
+      ) : (
+        <p className="text-sm text-muted-foreground">Solo ves las empresas en las que tienes permiso. Únicamente la administradora puede crearlas o modificarlas.</p>
+      )}
       {form && (
         <form
           className="space-y-5 rounded-2xl border bg-card p-5 shadow-card"
-          onSubmit={(e) => { e.preventDefault(); guardar(form); setForm(null); }}
+          onSubmit={async (e) => { e.preventDefault(); if (await guardar(form)) setForm(null); }}
         >
           <h2 className="font-semibold">Datos de la empresa</h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -127,7 +132,7 @@ function Empresas() {
         <table className="tabla">
           <thead><tr><th>Razón social</th><th>NIT</th><th>Ciudad</th><th>Teléfono</th><th>Periodo</th><th></th></tr></thead>
           <tbody>
-            {lista.length === 0 && <tr><td colSpan={6} className="py-12 text-center text-muted-foreground">No hay empresas registradas.</td></tr>}
+            {lista.length === 0 && <tr><td colSpan={6} className="py-12 text-center text-muted-foreground">{cargando ? "Cargando…" : "No hay empresas disponibles."}</td></tr>}
             {lista.map((e) => {
               const esActiva = activa?.id === e.id;
               return (
@@ -137,8 +142,8 @@ function Empresas() {
                   <td className="whitespace-nowrap text-right">
                     <button className={esActiva ? "btn-primary py-1 text-xs" : "btn-outline py-1 text-xs"} onClick={() => setActiva(e.id)} disabled={esActiva}>{esActiva ? "Activa" : "Seleccionar"}</button>
                     <button className="p-1.5 text-muted-foreground hover:text-primary" aria-label="Consultar" onClick={() => { setForm(null); setVer(e); }}><Eye className="size-4" /></button>
-                    <button className="p-1.5 text-muted-foreground hover:text-primary" aria-label="Editar" onClick={() => { setVer(null); setForm(e); }}><Pencil className="size-4" /></button>
-                    <button className="p-1.5 text-muted-foreground hover:text-destructive" aria-label="Eliminar" onClick={() => confirm(`¿Eliminar ${e.razonSocial}?`) && eliminar(e.id)}><Trash2 className="size-4" /></button>
+                    {esAdmin && <button className="p-1.5 text-muted-foreground hover:text-primary" aria-label="Editar" onClick={() => { setVer(null); setForm(e); }}><Pencil className="size-4" /></button>}
+                    {esAdmin && <button className="p-1.5 text-muted-foreground hover:text-destructive" aria-label="Eliminar" onClick={() => confirm(`¿Eliminar ${e.razonSocial}?`) && eliminar(e.id)}><Trash2 className="size-4" /></button>}
                   </td>
                 </tr>
               );
