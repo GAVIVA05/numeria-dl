@@ -132,7 +132,7 @@ function Empresas() {
         <table className="tabla">
           <thead><tr><th>Razón social</th><th>NIT</th><th>Ciudad</th><th>Teléfono</th><th>Periodo</th><th></th></tr></thead>
           <tbody>
-            {lista.length === 0 && <tr><td colSpan={6} className="py-12 text-center text-muted-foreground">No hay empresas registradas.</td></tr>}
+            {lista.length === 0 && <tr><td colSpan={6} className="py-12 text-center text-muted-foreground">{cargando ? "Cargando…" : "No hay empresas disponibles."}</td></tr>}
             {lista.map((e) => {
               const esActiva = activa?.id === e.id;
               return (
@@ -142,8 +142,8 @@ function Empresas() {
                   <td className="whitespace-nowrap text-right">
                     <button className={esActiva ? "btn-primary py-1 text-xs" : "btn-outline py-1 text-xs"} onClick={() => setActiva(e.id)} disabled={esActiva}>{esActiva ? "Activa" : "Seleccionar"}</button>
                     <button className="p-1.5 text-muted-foreground hover:text-primary" aria-label="Consultar" onClick={() => { setForm(null); setVer(e); }}><Eye className="size-4" /></button>
-                    <button className="p-1.5 text-muted-foreground hover:text-primary" aria-label="Editar" onClick={() => { setVer(null); setForm(e); }}><Pencil className="size-4" /></button>
-                    <button className="p-1.5 text-muted-foreground hover:text-destructive" aria-label="Eliminar" onClick={() => confirm(`¿Eliminar ${e.razonSocial}?`) && eliminar(e.id)}><Trash2 className="size-4" /></button>
+                    {esAdmin && <button className="p-1.5 text-muted-foreground hover:text-primary" aria-label="Editar" onClick={() => { setVer(null); setForm(e); }}><Pencil className="size-4" /></button>}
+                    {esAdmin && <button className="p-1.5 text-muted-foreground hover:text-destructive" aria-label="Eliminar" onClick={() => confirm(`¿Eliminar ${e.razonSocial}?`) && eliminar(e.id)}><Trash2 className="size-4" /></button>}
                   </td>
                 </tr>
               );
