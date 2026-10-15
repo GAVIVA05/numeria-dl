@@ -5,7 +5,7 @@ import { MODULOS } from "@/lib/modulos";
 import { useEmpresas, type Empresa } from "@/lib/empresas";
 import { Campo } from "../index";
 
-export const Route = createFileRoute("/app/$modulo")({
+export const Route = createFileRoute("/_authenticated/app/$modulo")({
   loader: ({ params }) => {
     const m = MODULOS.find((x) => x.slug === params.modulo);
     if (!m) throw notFound();
