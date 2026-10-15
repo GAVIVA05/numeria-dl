@@ -11,9 +11,11 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as EstablecerClaveRouteImport } from './routes/establecer-clave'
 import { Route as AuthenticatedAppRouteImport } from './routes/_authenticated/app'
 import { Route as AuthenticatedAppIndexRouteImport } from './routes/_authenticated/app.index'
 import { Route as AuthenticatedAppModuloRouteImport } from './routes/_authenticated/app.$modulo'
+import { Route as AuthenticatedAppUsuariosRouteImport } from './routes/_authenticated/app.usuarios'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,6 +24,11 @@ const IndexRoute = IndexRouteImport.update({
 } as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EstablecerClaveRoute = EstablecerClaveRouteImport.update({
+  id: '/establecer-clave',
+  path: '/establecer-clave',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAppRoute = AuthenticatedAppRouteImport.update({
@@ -39,43 +46,64 @@ const AuthenticatedAppModuloRoute = AuthenticatedAppModuloRouteImport.update({
   path: '/$modulo',
   getParentRoute: () => AuthenticatedAppRoute,
 } as any)
+const AuthenticatedAppUsuariosRoute =
+  AuthenticatedAppUsuariosRouteImport.update({
+    id: '/usuarios',
+    path: '/usuarios',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/establecer-clave': typeof EstablecerClaveRoute
   '/app': typeof AuthenticatedAppRouteWithChildren
   '/app/$modulo': typeof AuthenticatedAppModuloRoute
+  '/app/usuarios': typeof AuthenticatedAppUsuariosRoute
   '/app/': typeof AuthenticatedAppIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/establecer-clave': typeof EstablecerClaveRoute
   '/app/$modulo': typeof AuthenticatedAppModuloRoute
+  '/app/usuarios': typeof AuthenticatedAppUsuariosRoute
   '/app': typeof AuthenticatedAppIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/establecer-clave': typeof EstablecerClaveRoute
   '/_authenticated/app': typeof AuthenticatedAppRouteWithChildren
   '/_authenticated/app/$modulo': typeof AuthenticatedAppModuloRoute
+  '/_authenticated/app/usuarios': typeof AuthenticatedAppUsuariosRoute
   '/_authenticated/app/': typeof AuthenticatedAppIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/app' | '/app/$modulo' | '/app/'
+  fullPaths:
+    | '/'
+    | '/establecer-clave'
+    | '/app'
+    | '/app/$modulo'
+    | '/app/usuarios'
+    | '/app/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/app/$modulo' | '/app'
+  to: '/' | '/establecer-clave' | '/app/$modulo' | '/app/usuarios' | '/app'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/establecer-clave'
     | '/_authenticated/app'
     | '/_authenticated/app/$modulo'
+    | '/_authenticated/app/usuarios'
     | '/_authenticated/app/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  EstablecerClaveRoute: typeof EstablecerClaveRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -92,6 +120,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/establecer-clave': {
+      id: '/establecer-clave'
+      path: '/establecer-clave'
+      fullPath: '/establecer-clave'
+      preLoaderRoute: typeof EstablecerClaveRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/app': {
@@ -115,16 +150,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppModuloRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
+    '/_authenticated/app/usuarios': {
+      id: '/_authenticated/app/usuarios'
+      path: '/usuarios'
+      fullPath: '/app/usuarios'
+      preLoaderRoute: typeof AuthenticatedAppUsuariosRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
   }
 }
 
 interface AuthenticatedAppRouteChildren {
   AuthenticatedAppModuloRoute: typeof AuthenticatedAppModuloRoute
+  AuthenticatedAppUsuariosRoute: typeof AuthenticatedAppUsuariosRoute
   AuthenticatedAppIndexRoute: typeof AuthenticatedAppIndexRoute
 }
 
 const AuthenticatedAppRouteChildren: AuthenticatedAppRouteChildren = {
   AuthenticatedAppModuloRoute: AuthenticatedAppModuloRoute,
+  AuthenticatedAppUsuariosRoute: AuthenticatedAppUsuariosRoute,
   AuthenticatedAppIndexRoute: AuthenticatedAppIndexRoute,
 }
 
@@ -145,6 +189,7 @@ const AuthenticatedRouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  EstablecerClaveRoute: EstablecerClaveRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
