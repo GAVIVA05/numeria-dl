@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Plus, Search, Download, Pencil, Trash2, Eye } from "lucide-react";
 import { MODULOS } from "@/lib/modulos";
 import { useEmpresas, type Empresa } from "@/lib/empresas";
-import { Campo } from "./index";
+import { Campo } from "../index";
 
 export const Route = createFileRoute("/app/$modulo")({
   loader: ({ params }) => {
