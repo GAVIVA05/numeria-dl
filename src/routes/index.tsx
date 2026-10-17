@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ShieldCheck } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -20,6 +21,18 @@ function Login() {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [clave, setClave] = useState("");
+  const [msg, setMsg] = useState<{ ok: boolean; t: string } | null>(null);
+  const [enviando, setEnviando] = useState(false);
+
+  useEffect(() => {
+    // Enlaces de invitación o recuperación llegan con el tipo en la dirección.
+    if (/type=(invite|recovery)/.test(window.location.hash)) {
+      navigate({ to: "/establecer-clave", hash: window.location.hash.slice(1), replace: true });
+      return;
+    }
+    supabase.auth.getUser().then(({ data }) => { if (data.user) navigate({ to: "/app", replace: true }); });
+  }, [navigate]);
+
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
       <aside className="hidden flex-col justify-between bg-brand p-12 text-primary-foreground lg:flex">
@@ -33,17 +46,33 @@ function Login() {
       <main className="flex items-center justify-center p-6">
         <form
           className="w-full max-w-sm space-y-5"
-          onSubmit={(e) => { e.preventDefault(); navigate({ to: "/app" }); }}
+          onSubmit={async (e) => {
+            e.preventDefault(); setEnviando(true); setMsg(null);
+            const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password: clave });
+            setEnviando(false);
+            if (error) return setMsg({ ok: false, t: "Correo o contraseña incorrectos." });
+            navigate({ to: "/app", replace: true });
+          }}
         >
           <div className="lg:hidden"><Logo dark /></div>
           <div>
             <h2 className="text-2xl font-semibold">Iniciar sesión</h2>
             <p className="mt-1 text-sm text-muted-foreground">Ingresa con tu correo y contraseña.</p>
           </div>
-          <Campo label="Correo electrónico"><input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="input" placeholder="nombre@correo.com" /></Campo>
-          <Campo label="Contraseña"><input type="password" required value={clave} onChange={(e) => setClave(e.target.value)} className="input" placeholder="••••••••" /></Campo>
-          <button className="btn-primary w-full">Entrar</button>
-          <p className="rounded-lg bg-secondary p-3 text-xs text-secondary-foreground">Fase 1 (demostración): el acceso aún no valida credenciales. La autenticación real se activará junto con la base de datos.</p>
+          <Campo label="Correo electrónico"><input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="input" placeholder="nombre@correo.com" autoComplete="email" /></Campo>
+          <Campo label="Contraseña"><input type="password" required value={clave} onChange={(e) => setClave(e.target.value)} className="input" placeholder="••••••••" autoComplete="current-password" /></Campo>
+          <button className="btn-primary w-full" disabled={enviando}>{enviando ? "Entrando…" : "Entrar"}</button>
+          <button
+            type="button"
+            className="w-full text-sm font-medium text-primary underline"
+            onClick={async () => {
+              if (!email) return setMsg({ ok: false, t: "Escribe tu correo arriba y vuelve a pulsar aquí." });
+              await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}/establecer-clave` });
+              setMsg({ ok: true, t: "Si el correo tiene una cuenta, recibirás un enlace para crear una nueva contraseña." });
+            }}
+          >¿Olvidaste tu contraseña?</button>
+          {msg && <p className={`text-sm ${msg.ok ? "text-primary" : "text-destructive"}`}>{msg.t}</p>}
+          <p className="rounded-lg bg-secondary p-3 text-xs text-secondary-foreground">El acceso es solo por invitación. No hay registro público.</p>
         </form>
       </main>
     </div>
