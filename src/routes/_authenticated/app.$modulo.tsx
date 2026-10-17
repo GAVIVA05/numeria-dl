@@ -30,7 +30,7 @@ function ModuloPage() {
   );
 }
 
-function Barra({ onNuevo, filtro, setFiltro }: { onNuevo?: () => void; filtro: string; setFiltro: (s: string) => void }) {
+function Barra({ onNuevo, filtro, setFiltro }: { onNuevo?: (() => void) | undefined; filtro: string; setFiltro: (s: string) => void }) {
   return (
     <div className="flex flex-wrap gap-2">
       <div className="relative min-w-48 flex-1">

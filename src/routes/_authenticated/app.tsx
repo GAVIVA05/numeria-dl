@@ -1,6 +1,9 @@
-import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { LayoutDashboard, Menu, X, LogOut } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
+import { LayoutDashboard, Menu, X, LogOut, UserCog } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { NOMBRE_PERFIL } from "@/lib/empresas";
 import { EmpresasProvider, useEmpresas } from "@/lib/empresas";
 import { MODULOS } from "@/lib/modulos";
 import { Logo } from "../index";
@@ -16,7 +19,16 @@ export const Route = createFileRoute("/_authenticated/app")({
 
 function Shell() {
   const [abierto, setAbierto] = useState(false);
-  const { empresas, activa, setActiva } = useEmpresas();
+  const { empresas, activa, setActiva, esAdmin, email, perfilEn } = useEmpresas();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const salir = async () => {
+    await queryClient.cancelQueries();
+    queryClient.clear();
+    await supabase.auth.signOut();
+    navigate({ to: "/", replace: true });
+  };
+  const perfil = activa ? perfilEn(activa.id) : esAdmin ? "administradora" : null;
   const navCls = "flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground";
   const activeCls = { className: "bg-sidebar-accent text-sidebar-accent-foreground font-semibold" };
   return (
@@ -35,8 +47,14 @@ function Shell() {
               <m.icono className="size-4" /> {m.nombre}
             </Link>
           ))}
+          {esAdmin && (
+            <>
+              <p className="px-3 pb-1 pt-4 text-xs uppercase tracking-wider text-sidebar-foreground/50">Administración</p>
+              <Link to="/app/usuarios" className={navCls} activeProps={activeCls}><UserCog className="size-4" /> Usuarios y permisos</Link>
+            </>
+          )}
         </nav>
-        <Link to="/" className={navCls}><LogOut className="size-4" /> Cerrar sesión</Link>
+        <button onClick={salir} className={navCls}><LogOut className="size-4" /> Cerrar sesión</button>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-20 flex items-center gap-3 border-b bg-card/90 px-4 py-3 backdrop-blur lg:px-8">
@@ -49,7 +67,8 @@ function Shell() {
           ) : (
             <Link to="/app/$modulo" params={{ modulo: "empresas" }} className="text-sm font-medium text-primary underline">Registrar primera empresa</Link>
           )}
-          <span className="ml-auto grid size-8 place-items-center rounded-full bg-secondary text-xs font-semibold">VV</span>
+          <span className="ml-auto hidden text-right text-xs leading-tight text-muted-foreground md:block">{email}<br />{perfil ? NOMBRE_PERFIL[perfil] : "Sin permisos"}</span>
+          <span className="grid size-8 place-items-center rounded-full bg-secondary text-xs font-semibold md:ml-0 ml-auto">{email.slice(0, 2).toUpperCase()}</span>
         </header>
         <main className="flex-1 p-4 lg:p-8"><Outlet /></main>
       </div>

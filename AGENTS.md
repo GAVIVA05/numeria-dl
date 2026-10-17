@@ -8,4 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
-- Phase 1 stores companies in browser localStorage via src/lib/empresas.tsx; replace with Postgres (company-scoped RLS) in the DB phase.
+- Companies, memberships and invitations live in Lovable Cloud with RLS (admin via user_roles + has_role, per-company access via empresa_miembros/es_miembro); never filter access only in the UI.
+- Protected screens live under src/routes/_authenticated (client-only gate); login is the public / route.
+- Public signup is disabled; users enter only through invitations (invitaciones.functions.ts) accepted by the aceptar_invitaciones() DB function.

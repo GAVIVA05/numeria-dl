@@ -12,7 +12,7 @@ export const Route = createFileRoute("/_authenticated/app/usuarios")({
   component: Usuarios,
 });
 
-type Miembro = { id: string; user_id: string; perfil: Perfil; email?: string };
+type Miembro = { id: string; user_id: string; perfil: Perfil; email?: string | undefined };
 type Invitacion = { id: string; email: string; perfil: Perfil; expira_en: string; aceptada_en: string | null; revocada: boolean };
 
 function estado(i: Invitacion) {
