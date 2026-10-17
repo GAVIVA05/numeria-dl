@@ -67,7 +67,8 @@ function Shell() {
           ) : (
             <Link to="/app/$modulo" params={{ modulo: "empresas" }} className="text-sm font-medium text-primary underline">Registrar primera empresa</Link>
           )}
-          <span className="ml-auto grid size-8 place-items-center rounded-full bg-secondary text-xs font-semibold">VV</span>
+          <span className="ml-auto hidden text-right text-xs leading-tight text-muted-foreground md:block">{email}<br />{perfil ? NOMBRE_PERFIL[perfil] : "Sin permisos"}</span>
+          <span className="grid size-8 place-items-center rounded-full bg-secondary text-xs font-semibold md:ml-0 ml-auto">{email.slice(0, 2).toUpperCase()}</span>
         </header>
         <main className="flex-1 p-4 lg:p-8"><Outlet /></main>
       </div>
