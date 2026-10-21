@@ -1,7 +1,8 @@
 import { createFileRoute, Link, Outlet, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { LayoutDashboard, Menu, X, LogOut, UserCog } from "lucide-react";
+import { LayoutDashboard, Menu, X, LogOut, UserCog, KeyRound } from "lucide-react";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { supabase } from "@/integrations/supabase/client";
 import { NOMBRE_PERFIL } from "@/lib/empresas";
 import { EmpresasProvider, useEmpresas } from "@/lib/empresas";
@@ -68,7 +69,24 @@ function Shell() {
             <Link to="/app/$modulo" params={{ modulo: "empresas" }} className="text-sm font-medium text-primary underline">Registrar primera empresa</Link>
           )}
           <span className="ml-auto hidden text-right text-xs leading-tight text-muted-foreground md:block">{email}<br />{perfil ? NOMBRE_PERFIL[perfil] : "Sin permisos"}</span>
-          <span className="grid size-8 place-items-center rounded-full bg-secondary text-xs font-semibold md:ml-0 ml-auto">{email.slice(0, 2).toUpperCase()}</span>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button aria-label="Menú de perfil" className="grid size-8 place-items-center rounded-full bg-secondary text-xs font-semibold md:ml-0 ml-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-ring">{email.slice(0, 2).toUpperCase()}</button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-64">
+              <DropdownMenuLabel className="font-normal">
+                <p className="truncate text-sm font-semibold" data-testid="perfil-email">{email}</p>
+                <p className="text-xs text-muted-foreground" data-testid="perfil-rol">{perfil ? NOMBRE_PERFIL[perfil] : "Sin permisos"}{activa && !esAdmin ? ` · ${activa.razonSocial}` : ""}</p>
+              </DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onSelect={() => navigate({ to: "/establecer-clave" })}><KeyRound className="size-4" /> Cambiar contraseña</DropdownMenuItem>
+              {esAdmin && (
+                <DropdownMenuItem onSelect={() => navigate({ to: "/app/usuarios" })}><UserCog className="size-4" /> Usuarios y permisos</DropdownMenuItem>
+              )}
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onSelect={salir}><LogOut className="size-4" /> Cerrar sesión</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </header>
         <main className="flex-1 p-4 lg:p-8"><Outlet /></main>
       </div>
