@@ -6,10 +6,10 @@ import { Campo, Logo } from "./index";
 export const Route = createFileRoute("/establecer-clave")({
   head: () => ({
     meta: [
-      { title: "Crear contraseña · Conta DafLu" },
-      { name: "description", content: "Crea o restablece tu contraseña de Conta DafLu." },
-      { property: "og:title", content: "Crear contraseña · Conta DafLu" },
-      { property: "og:description", content: "Crea o restablece tu contraseña de Conta DafLu." },
+      { title: "Crear contraseña · NUMERIA" },
+      { name: "description", content: "Crea o restablece tu contraseña de NUMERIA." },
+      { property: "og:title", content: "Crear contraseña · NUMERIA" },
+      { property: "og:description", content: "Crea o restablece tu contraseña de NUMERIA." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

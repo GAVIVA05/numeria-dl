@@ -10,7 +10,7 @@ import { MODULOS } from "@/lib/modulos";
 import { Logo } from "../index";
 
 export const Route = createFileRoute("/_authenticated/app")({
-  head: () => ({ meta: [{ title: "Panel · Conta DafLu" }, { name: "description", content: "Panel contable multiempresa." }] }),
+  head: () => ({ meta: [{ title: "Panel · NUMERIA" }, { name: "description", content: "Panel contable multiempresa." }] }),
   component: () => (
     <EmpresasProvider>
       <Shell />

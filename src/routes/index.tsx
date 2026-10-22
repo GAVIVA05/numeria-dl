@@ -6,9 +6,9 @@ import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Iniciar sesión · Conta DafLu" },
-      { name: "description", content: "Accede a Conta DafLu, contabilidad multiempresa para Colombia." },
-      { property: "og:title", content: "Conta DafLu" },
+      { title: "Iniciar sesión · NUMERIA" },
+      { name: "description", content: "Accede a NUMERIA, contabilidad multiempresa para Colombia." },
+      { property: "og:title", content: "NUMERIA" },
       { property: "og:description", content: "Software contable multiempresa en la nube para Colombia." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -87,7 +87,7 @@ export function Logo({ dark }: { dark?: boolean }) {
   return (
     <div className={`flex items-center gap-2 font-display text-lg font-semibold ${dark ? "text-foreground" : ""}`}>
       <span className="grid size-8 place-items-center rounded-lg bg-accent text-accent-foreground">D</span>
-      Conta DafLu
+      NUMERIA
     </div>
   );
 }
