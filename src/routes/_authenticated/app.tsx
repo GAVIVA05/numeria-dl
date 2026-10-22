@@ -20,7 +20,7 @@ export const Route = createFileRoute("/_authenticated/app")({
 
 function Shell() {
   const [abierto, setAbierto] = useState(false);
-  const { empresas, activa, setActiva, esAdmin, email, perfilEn } = useEmpresas();
+  const { empresas, activa, setActiva, esAdmin, email, perfilEn, cargando } = useEmpresas();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const salir = async () => {
@@ -68,7 +68,7 @@ function Shell() {
           ) : (
             <Link to="/app/$modulo" params={{ modulo: "empresas" }} className="text-sm font-medium text-primary underline">Registrar primera empresa</Link>
           )}
-          <span className="ml-auto hidden text-right text-xs leading-tight text-muted-foreground md:block">{email}<br />{perfil ? NOMBRE_PERFIL[perfil] : "Sin permisos"}</span>
+          <span className="ml-auto hidden text-right text-xs leading-tight text-muted-foreground md:block">{email}<br />{cargando ? "Cargando…" : perfil ? NOMBRE_PERFIL[perfil] : "Sin permisos"}</span>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <button aria-label="Menú de perfil" className="grid size-8 place-items-center rounded-full bg-secondary text-xs font-semibold md:ml-0 ml-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-ring">{email.slice(0, 2).toUpperCase()}</button>
@@ -76,7 +76,7 @@ function Shell() {
             <DropdownMenuContent align="end" className="w-64">
               <DropdownMenuLabel className="font-normal">
                 <p className="truncate text-sm font-semibold" data-testid="perfil-email">{email}</p>
-                <p className="text-xs text-muted-foreground" data-testid="perfil-rol">{perfil ? NOMBRE_PERFIL[perfil] : "Sin permisos"}{activa && !esAdmin ? ` · ${activa.razonSocial}` : ""}</p>
+                <p className="text-xs text-muted-foreground" data-testid="perfil-rol">{cargando ? "Cargando…" : perfil ? NOMBRE_PERFIL[perfil] : "Sin permisos"}{activa && !esAdmin ? ` · ${activa.razonSocial}` : ""}</p>
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuItem onSelect={() => navigate({ to: "/establecer-clave" })}><KeyRound className="size-4" /> Cambiar contraseña</DropdownMenuItem>
