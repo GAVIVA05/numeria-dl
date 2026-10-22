@@ -8,7 +8,7 @@ import { invitarUsuario } from "@/lib/invitaciones.functions";
 import { Campo } from "../index";
 
 export const Route = createFileRoute("/_authenticated/app/usuarios")({
-  head: () => ({ meta: [{ title: "Usuarios y permisos · Conta DafLu" }, { name: "description", content: "Invitaciones y permisos por empresa." }] }),
+  head: () => ({ meta: [{ title: "Usuarios y permisos · NUMERIA" }, { name: "description", content: "Invitaciones y permisos por empresa." }] }),
   component: Usuarios,
 });
 

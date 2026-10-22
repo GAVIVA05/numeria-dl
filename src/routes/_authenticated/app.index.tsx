@@ -18,7 +18,7 @@ function Panel() {
     return (
       <div className="mx-auto mt-12 max-w-md rounded-2xl border bg-card p-8 text-center shadow-card">
         <Building2 className="mx-auto size-10 text-primary" />
-        <h1 className="mt-4 text-xl font-semibold">Bienvenida a Conta DafLu</h1>
+        <h1 className="mt-4 text-xl font-semibold">Bienvenida a NUMERIA</h1>
         <p className="mt-2 text-sm text-muted-foreground">Registra tu primera empresa o carga las de demostración para empezar.</p>
         <Link to="/app/$modulo" params={{ modulo: "empresas" }} className="btn-primary mt-6 inline-flex">Ir a Empresas</Link>
       </div>

@@ -58,7 +58,7 @@ type Ctx = {
 };
 
 const EmpresasContext = createContext<Ctx | null>(null);
-const KEY_ACTIVA = "contadaflu.empresaActiva";
+const KEY_ACTIVA = "numeria.empresaActiva";
 
 const BASE = { moneda: "COP", regimen: "Responsable de IVA", decimales: 2, periodoInicio: "2026-01-01", periodoFin: "2026-12-31", demo: true };
 const DEMO: Omit<Empresa, "id">[] = [
