@@ -6,6 +6,12 @@ import { useEmpresas, type Empresa } from "@/lib/empresas";
 import { Campo } from "../index";
 
 export const Route = createFileRoute("/_authenticated/app/$modulo")({
+  head: ({ params }) => {
+    const modulo = MODULOS.find((m) => m.slug === params.modulo);
+    const title = `${modulo?.nombre ?? "Módulo"} · NUMERIA`;
+    const description = modulo?.descripcion ?? "Contabilidad multiempresa en NUMERIA.";
+    return { meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] };
+  },
   loader: ({ params }) => {
     const m = MODULOS.find((x) => x.slug === params.modulo);
     if (!m) throw notFound();

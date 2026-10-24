@@ -2,6 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ShieldCheck } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import logoAsset from "@/assets/numeria-logo.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -83,11 +84,8 @@ export function Campo({ label, children }: { label: string; children: React.Reac
   return <label className="block space-y-1.5"><span className="text-sm font-medium">{label}</span>{children}</label>;
 }
 
-export function Logo({ dark }: { dark?: boolean }) {
+export function Logo({ dark: _dark }: { dark?: boolean }) {
   return (
-    <div className={`flex items-center gap-2 font-display text-lg font-semibold ${dark ? "text-foreground" : ""}`}>
-      <span className="grid size-8 place-items-center rounded-lg bg-accent text-accent-foreground">D</span>
-      NUMERIA
-    </div>
+    <img src={logoAsset.url} alt="NUMERIA · Tu aliado contable" width={656} height={486} className="h-auto w-44 max-w-full rounded-md object-contain" />
   );
 }

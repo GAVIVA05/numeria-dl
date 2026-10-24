@@ -11,3 +11,4 @@
 - Companies, memberships and invitations live in Lovable Cloud with RLS (admin via user_roles + has_role, per-company access via empresa_miembros/es_miembro); never filter access only in the UI.
 - Protected screens live under src/routes/_authenticated (client-only gate); login is the public / route.
 - Public signup is disabled; users enter only through invitations (invitaciones.functions.ts) accepted by the aceptar_invitaciones() DB function.
+- Shared branding uses the uploaded logo asset pointer and global semantic color tokens; the favicon is a padded raster derived from the same source to preserve brand consistency.

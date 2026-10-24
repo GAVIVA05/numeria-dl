@@ -3,7 +3,17 @@ import { TrendingUp, Wallet, Scale, PiggyBank, Building2 } from "lucide-react";
 import { useEmpresas } from "@/lib/empresas";
 import { MODULOS } from "@/lib/modulos";
 
-export const Route = createFileRoute("/_authenticated/app/")({ component: Panel });
+export const Route = createFileRoute("/_authenticated/app/")({
+  head: () => ({ meta: [
+    { title: "Inicio · NUMERIA" },
+    { name: "description", content: "Resumen y empresas activas en NUMERIA." },
+    { property: "og:title", content: "Inicio · NUMERIA" },
+    { property: "og:description", content: "Resumen y empresas activas en NUMERIA." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
+  component: Panel,
+});
 
 const INDICADORES = [
   { nombre: "Activos totales", icono: Wallet },
