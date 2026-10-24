@@ -21,8 +21,9 @@ export const Route = createFileRoute("/_authenticated/app/$modulo")({
 });
 
 function ModuloPage() {
-  const { slug } = Route.useLoaderData();
-  const m = MODULOS.find((x) => x.slug === slug)!;
+  const { modulo: slug } = Route.useParams();
+  const m = MODULOS.find((x) => x.slug === slug);
+  if (!m) return null;
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">

@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ShieldCheck } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import logoAsset from "@/assets/numeria-logo.jpg.asset.json";
+import logoAsset from "@/assets/numeria-logo-completo.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
