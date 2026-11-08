@@ -3,6 +3,10 @@
 - [x] Verificar entorno aislado: no hay borradores; construcción detenida por decisión de Vanessa hasta renovación de créditos.
 - [ ] Tras aviso de renovación, preparar entorno aislado antes de construir y probar Parte A; aplicar al entorno real solo tras pruebas satisfactorias, sin modificar las cinco tablas existentes.
 - [ ] Verificar fuente, versión y cobertura del PUC e informar pruebas individuales, pendientes y consumo consultable; sin Parte B ni publicación.
+- [ ] Después de revisar Parte A y autorizar: Parte B, árbol de cuentas, búsqueda, filtros, creación, edición y desactivación.
+- [ ] Después de revisar Parte B y autorizar: Parte C, carga desde Excel y descarga del catálogo.
+- [ ] Después del Plan de cuentas y previa autorización: Terceros, clientes, proveedores, empleados y demás terceros preparados para contabilidad.
+- [ ] Después de Terceros y previa autorización: Comprobantes, débitos, créditos, contabilización, reversos y controles de auditoría.
 - [x] Incorporar el logo proporcionado de NUMERIA y sus colores corporativos.
 - [x] Verificar la presentación sin publicar ni modificar cuentas o permisos.
 - [x] Consultar asignaciones actuales y explicar el acceso de administradora sin alterar datos.
