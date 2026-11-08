@@ -1,5 +1,5 @@
 # Tareas
-- [ ] Preparar diseño revisado de Parte A del Plan de cuentas, sin aplicar cambios; espera revisión de Vanessa.
+- [x] Preparar diseño revisado de Parte A del Plan de cuentas, sin aplicar cambios; pendiente revisión de Vanessa.
 - [ ] Implementar y probar Parte A únicamente tras aprobación explícita; pruebas aisladas sin tocar empresas reales.
 - [x] Incorporar el logo proporcionado de NUMERIA y sus colores corporativos.
 - [x] Verificar la presentación sin publicar ni modificar cuentas o permisos.
