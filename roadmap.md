@@ -1,7 +1,7 @@
 # Tareas
-- [x] Preparar diseño revisado de Parte A del Plan de cuentas, sin aplicar cambios; pendiente revisión de Vanessa.
-- [ ] Verificar disponibilidad de entorno aislado antes de construir Parte A; si no existe, detenerse y consultar a Vanessa.
-- [ ] Construir y probar Parte A autorizada en entorno aislado; aplicar al entorno real solo tras pruebas satisfactorias, sin modificar las cinco tablas existentes.
+- [x] Preparar diseño revisado de Parte A del Plan de cuentas; arquitectura aprobada por Vanessa.
+- [x] Verificar entorno aislado: no hay borradores; construcción detenida por decisión de Vanessa hasta renovación de créditos.
+- [ ] Tras aviso de renovación, preparar entorno aislado antes de construir y probar Parte A; aplicar al entorno real solo tras pruebas satisfactorias, sin modificar las cinco tablas existentes.
 - [ ] Verificar fuente, versión y cobertura del PUC e informar pruebas individuales, pendientes y consumo consultable; sin Parte B ni publicación.
 - [x] Incorporar el logo proporcionado de NUMERIA y sus colores corporativos.
 - [x] Verificar la presentación sin publicar ni modificar cuentas o permisos.
