@@ -1,7 +1,7 @@
 # Tareas
 - [x] Preparar diseño revisado de Parte A del Plan de cuentas; arquitectura aprobada por Vanessa.
 - [x] Verificar entorno aislado: no hay borradores; construcción detenida por decisión de Vanessa hasta renovación de créditos.
-- [ ] Tras aviso de renovación, preparar entorno aislado antes de construir y probar Parte A; aplicar al entorno real solo tras pruebas satisfactorias, sin modificar las cinco tablas existentes.
+- [ ] Parte A en construcción dentro del borrador aislado "Parte A — Plan de cuentas (pruebas aisladas)" (créditos renovados: 5,00/día); aplicar al entorno real solo tras pruebas satisfactorias y revisión de Vanessa, sin modificar las cinco tablas existentes.
 - [ ] Verificar fuente, versión y cobertura del PUC e informar pruebas individuales, pendientes y consumo consultable; sin Parte B ni publicación.
 - [ ] Después de revisar Parte A y autorizar: Parte B, árbol de cuentas, búsqueda, filtros, creación, edición y desactivación.
 - [ ] Después de revisar Parte B y autorizar: Parte C, carga desde Excel y descarga del catálogo.
