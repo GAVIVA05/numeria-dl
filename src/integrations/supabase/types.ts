@@ -22,6 +22,7 @@ export type Database = {
           perfil: Database["public"]["Enums"]["perfil_empresa"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           empresa_id: string
@@ -67,6 +68,7 @@ export type Database = {
           telefono: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           actividad_economica?: string
           ciudad?: string
@@ -121,6 +123,7 @@ export type Database = {
           perfil: Database["public"]["Enums"]["perfil_empresa"]
           revocada: boolean
         }
+        ComputedFields: never
         Insert: {
           aceptada_en?: string | null
           created_at?: string
@@ -160,6 +163,7 @@ export type Database = {
           id: string
           nombre: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -180,6 +184,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -197,7 +202,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      aceptar_invitaciones: { Args: never; Returns: number }
+      aceptar_invitaciones: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       es_miembro: { Args: { _empresa_id: string }; Returns: boolean }
       has_role: {
         Args: {
