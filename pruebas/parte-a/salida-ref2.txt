@@ -1,0 +1,58 @@
+I1 total cuentas plantilla nueva: 2503
+I2 por nivel (longitud:cantidad): 1:9 2:52 4:340 6:2102
+I3 preliminar intacta (387): 387
+I4 históricas / reconstruidas: 208 / 1
+I5 9395 y 2320: 2320 A CONTRATISTAS rec=false | 9395 OTRAS CUENTAS DE ORDEN ACREEDORAS DE CONTROL rec=true
+I6 cuentas eliminadas ausentes (3110,311005,311010,171072): 0
+I7 históricas que admiten movimientos (esperado 0): 0
+I8 cuentas con hijas que admiten movimientos (esperado 0): 0
+D1 códigos duplicados en plantilla (esperado 0): 0
+J1 superior inexistente (esperado 0): 0
+J2 superior que no es prefijo o salta nivel (esperado 0): 0
+J3 plantilla publicada no se puede modificar (service_role, salta RLS): (400, '{"code":"P0001","details":null,"hint":null,"message":"Las versiones publicadas de una plantilla son inmutables; cree una nueva versión"}')
+P1 ajeno aplica en D: (400, '{"code":"P0001","details":null,"hint":null,"message":"No autorizado para aplicar plantillas en esta empresa"}')
+P2 revisor aplica en D: (400, '{"code":"P0001","details":null,"hint":null,"message":"No autorizado para aplicar plantillas en esta empresa"}')
+P3 contador aplica en E (no miembro): (400, '{"code":"P0001","details":null,"hint":null,"message":"No autorizado para aplicar plantillas en esta empresa"}')
+C1 contador aplica en D: (200, '2503')
+C2 admin aplica en E: (200, '2503')
+C3 reaplicar en D (no sobrescribe): (400, '{"code":"P0001","details":null,"hint":null,"message":"La empresa ya tiene cuentas con códigos de la plantilla; no se sobrescribe nada. Conflictos: 1, 11, 1105, 110505, 110510, 110515, 1110, 111005, 111010, 1115, 111505, 111510, 1120, 112005, 112010, 112015, 1125, 112505, 112510, 112515, 112520, 1125')
+C4 cuentas en D / E: 2503 / 2503
+C5 niveles calculados en D: clase:9 grupo:52 cuenta:340 subcuenta:2102
+C6 renombrar 110505 en D: 200
+C7 nombre 110505 en E y en plantilla: CAJA GENERAL | CAJA GENERAL
+D2 duplicar 110505 en D: (409, '{"code":"23505","details":null,"hint":null,"message":"duplicate key value violates unique constraint \\"cuentas_contables_empresa_id_codigo_key\\""}')
+D3 mismo código nuevo 11050501 en D y en E: 201
+D4 código no numérico: (400, '{"code":"23514","details":null,"hint":null,"message":"new row for relation \\"cuentas_contables\\" violates check constraint \\"cuentas_contables_codigo_check\\""}')
+J4 superior de otra empresa: (400, '{"code":"P0001","details":null,"hint":null,"message":"La cuenta superior debe existir en la misma empresa"}')
+J5 salto de nivel (110596 bajo grupo 11): (400, '{"code":"P0001","details":null,"hint":null,"message":"Jerarquía inválida: 110596 no puede depender de 11"}')
+J6 auxiliar 11 dígitos: 201
+Y1 cuenta se apunta a sí misma: (400, '{"code":"P0001","details":null,"hint":null,"message":"Ciclo en la jerarquía: la cuenta 11050501001 no puede ser su propia cuenta superior"}')
+Y2 1105 bajo su nieta 11050501: (400, '{"code":"P0001","details":null,"hint":null,"message":"Ciclo en la jerarquía: la cuenta 1105 no puede depender de una de sus propias subcuentas"}')
+Y3 11050501 bajo su hija: (400, '{"code":"P0001","details":null,"hint":null,"message":"Ciclo en la jerarquía: la cuenta 11050501 no puede depender de una de sus propias subcuentas"}')
+R1 revisor lee D: (200, 2505)
+R2 revisor lee E: (200, 0)
+R3 revisor crea en D: (403, '{"code":"42501","details":null,"hint":null,"message":"new row violates row-level security policy for table \\"cuentas_contables\\""}')
+R4 revisor edita en D: (200, '[]')
+R5 contador lee E: (200, 0)
+R6 contador edita en E: (200, '[]')
+R7 ajeno lee D y E: (200, 0)
+R8 sin sesión lee cuentas: (200, '[]')
+R9 contador modifica plantilla: (200, '[]')
+R10 admin modifica plantilla: (200, '[]')
+H1 historial de D (registros): 2507
+H2 historial registra usuario real del contador: 2507
+H3 admin modifica historial: (200, '[]')
+H4 admin borra historial: (200, '[]')
+H5 contador inserta historial falso: (403, '{"code":"42501","details":null,"hint":null,"message":"new row violates row-level security policy for table \\"cuenta_historial\\""}')
+H6 revisor lee historial de D: (200, 2507)
+H7 ajeno lee historial de D: (200, 0)
+H8 historial sin cambios tras H3-H4: 0
+X1 borrar cuenta: (200, '[]')
+X2 desactivar padre con hija activa: (400, '{"code":"P0001","details":null,"hint":null,"message":"Desactive primero las subcuentas activas de 11050501"}')
+X3 desactivar auxiliar: 200
+X4 desactivar padre ya sin hijas activas: 200
+X5 crear hija activa bajo inactiva: (400, '{"code":"P0001","details":null,"hint":null,"message":"La cuenta superior 11050501 está inactiva"}')
+X6 cuenta inactiva con movimientos: (400, '{"code":"P0001","details":null,"hint":null,"message":"La cuenta 11050501 tiene subcuentas y no puede admitir movimientos"}')
+X7 cuentas conservadas: 11050501 activa=false | 11050501001 activa=false
+K1 4 aplicaciones simultáneas en F (códigos HTTP): [200, 400, 400, 400]
+K2 total cuentas en F: 2503

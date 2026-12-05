@@ -8,6 +8,27 @@
       "when": 1792088987919,
       "tag": "0000_migration",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1794264329499,
+      "tag": "0001_plan_cuentas_parte_a",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794400294540,
+      "tag": "0002_plan_cuentas_sin_ciclos",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796159949935,
+      "tag": "0003_plantilla_cuentas_marcas_historicas",
+      "breakpoints": true
     }
   ]
 }

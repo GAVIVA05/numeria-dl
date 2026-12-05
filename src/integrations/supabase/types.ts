@@ -14,6 +14,223 @@ export type Database = {
   }
   public: {
     Tables: {
+      cuenta_historial: {
+        Row: {
+          cuenta_id: string
+          empresa_id: string
+          fecha: string
+          id: number
+          operacion: string
+          tabla: string
+          usuario_id: string
+          valores_anteriores: Json | null
+          valores_nuevos: Json | null
+        }
+        ComputedFields: never
+        Insert: {
+          cuenta_id: string
+          empresa_id: string
+          fecha?: string
+          id?: never
+          operacion: string
+          tabla: string
+          usuario_id: string
+          valores_anteriores?: Json | null
+          valores_nuevos?: Json | null
+        }
+        Update: {
+          cuenta_id?: string
+          empresa_id?: string
+          fecha?: string
+          id?: never
+          operacion?: string
+          tabla?: string
+          usuario_id?: string
+          valores_anteriores?: Json | null
+          valores_nuevos?: Json | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cuenta_historial_empresa_id_cuenta_id_fkey"
+            columns: ["empresa_id", "cuenta_id"]
+            isOneToOne: false
+            referencedRelation: "cuentas_contables"
+            referencedColumns: ["empresa_id", "id"]
+          },
+          {
+            foreignKeyName: "cuenta_historial_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cuenta_presentaciones: {
+        Row: {
+          created_at: string
+          created_by: string
+          cuenta_id: string
+          empresa_id: string
+          grupo_presentacion: string
+          id: string
+          informe: Database["public"]["Enums"]["informe_financiero"]
+          orden: number
+          updated_at: string
+          updated_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by: string
+          cuenta_id: string
+          empresa_id: string
+          grupo_presentacion: string
+          id?: string
+          informe: Database["public"]["Enums"]["informe_financiero"]
+          orden?: number
+          updated_at?: string
+          updated_by: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          cuenta_id?: string
+          empresa_id?: string
+          grupo_presentacion?: string
+          id?: string
+          informe?: Database["public"]["Enums"]["informe_financiero"]
+          orden?: number
+          updated_at?: string
+          updated_by?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cuenta_presentaciones_empresa_id_cuenta_id_fkey"
+            columns: ["empresa_id", "cuenta_id"]
+            isOneToOne: false
+            referencedRelation: "cuentas_contables"
+            referencedColumns: ["empresa_id", "id"]
+          },
+          {
+            foreignKeyName: "cuenta_presentaciones_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cuentas_contables: {
+        Row: {
+          activa: boolean
+          clasificacion_financiera:
+            | Database["public"]["Enums"]["clasificacion_financiera"]
+            | null
+          codigo: string
+          configuracion_orden: Json | null
+          created_at: string
+          created_by: string
+          cuenta_bancaria: boolean
+          cuenta_impuestos: boolean
+          cuenta_superior_id: string | null
+          empresa_id: string
+          exige_centro_costos: boolean
+          exige_tercero: boolean
+          id: string
+          motivo_excepcion: string | null
+          naturaleza: Database["public"]["Enums"]["naturaleza_cuenta"]
+          nivel: Database["public"]["Enums"]["nivel_cuenta"]
+          nombre: string
+          origen: Database["public"]["Enums"]["origen_cuenta"]
+          permite_conciliacion: boolean
+          permite_movimientos: boolean
+          plantilla_cuenta_id: string | null
+          tipo_cuenta: Database["public"]["Enums"]["tipo_cuenta"]
+          updated_at: string
+          updated_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          activa?: boolean
+          clasificacion_financiera?:
+            | Database["public"]["Enums"]["clasificacion_financiera"]
+            | null
+          codigo: string
+          configuracion_orden?: Json | null
+          created_at?: string
+          created_by: string
+          cuenta_bancaria?: boolean
+          cuenta_impuestos?: boolean
+          cuenta_superior_id?: string | null
+          empresa_id: string
+          exige_centro_costos?: boolean
+          exige_tercero?: boolean
+          id?: string
+          motivo_excepcion?: string | null
+          naturaleza: Database["public"]["Enums"]["naturaleza_cuenta"]
+          nivel: Database["public"]["Enums"]["nivel_cuenta"]
+          nombre: string
+          origen?: Database["public"]["Enums"]["origen_cuenta"]
+          permite_conciliacion?: boolean
+          permite_movimientos?: boolean
+          plantilla_cuenta_id?: string | null
+          tipo_cuenta: Database["public"]["Enums"]["tipo_cuenta"]
+          updated_at?: string
+          updated_by: string
+        }
+        Update: {
+          activa?: boolean
+          clasificacion_financiera?:
+            | Database["public"]["Enums"]["clasificacion_financiera"]
+            | null
+          codigo?: string
+          configuracion_orden?: Json | null
+          created_at?: string
+          created_by?: string
+          cuenta_bancaria?: boolean
+          cuenta_impuestos?: boolean
+          cuenta_superior_id?: string | null
+          empresa_id?: string
+          exige_centro_costos?: boolean
+          exige_tercero?: boolean
+          id?: string
+          motivo_excepcion?: string | null
+          naturaleza?: Database["public"]["Enums"]["naturaleza_cuenta"]
+          nivel?: Database["public"]["Enums"]["nivel_cuenta"]
+          nombre?: string
+          origen?: Database["public"]["Enums"]["origen_cuenta"]
+          permite_conciliacion?: boolean
+          permite_movimientos?: boolean
+          plantilla_cuenta_id?: string | null
+          tipo_cuenta?: Database["public"]["Enums"]["tipo_cuenta"]
+          updated_at?: string
+          updated_by?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cuentas_contables_empresa_id_cuenta_superior_id_fkey"
+            columns: ["empresa_id", "cuenta_superior_id"]
+            isOneToOne: false
+            referencedRelation: "cuentas_contables"
+            referencedColumns: ["empresa_id", "id"]
+          },
+          {
+            foreignKeyName: "cuentas_contables_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cuentas_contables_plantilla_cuenta_id_fkey"
+            columns: ["plantilla_cuenta_id"]
+            isOneToOne: false
+            referencedRelation: "plantilla_cuentas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       empresa_miembros: {
         Row: {
           created_at: string
@@ -156,6 +373,94 @@ export type Database = {
           },
         ]
       }
+      plantilla_cuentas: {
+        Row: {
+          codigo: string
+          codigo_reconstruido: boolean
+          codigo_superior: string | null
+          historica: boolean
+          id: string
+          motivo_excepcion: string | null
+          naturaleza: Database["public"]["Enums"]["naturaleza_cuenta"]
+          nombre: string
+          nota_fuente: string | null
+          permite_movimientos: boolean
+          plantilla_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          codigo: string
+          codigo_reconstruido?: boolean
+          codigo_superior?: string | null
+          historica?: boolean
+          id?: string
+          motivo_excepcion?: string | null
+          naturaleza: Database["public"]["Enums"]["naturaleza_cuenta"]
+          nombre: string
+          nota_fuente?: string | null
+          permite_movimientos?: boolean
+          plantilla_id: string
+        }
+        Update: {
+          codigo?: string
+          codigo_reconstruido?: boolean
+          codigo_superior?: string | null
+          historica?: boolean
+          id?: string
+          motivo_excepcion?: string | null
+          naturaleza?: Database["public"]["Enums"]["naturaleza_cuenta"]
+          nombre?: string
+          nota_fuente?: string | null
+          permite_movimientos?: boolean
+          plantilla_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "plantilla_cuentas_plantilla_id_fkey"
+            columns: ["plantilla_id"]
+            isOneToOne: false
+            referencedRelation: "plantillas_contables"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      plantillas_contables: {
+        Row: {
+          created_at: string
+          descripcion: string
+          es_referencia: boolean
+          id: string
+          nombre: string
+          publicada: boolean
+          publicada_en: string | null
+          referencia_normativa: string
+          version: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          descripcion?: string
+          es_referencia?: boolean
+          id?: string
+          nombre: string
+          publicada?: boolean
+          publicada_en?: string | null
+          referencia_normativa: string
+          version: string
+        }
+        Update: {
+          created_at?: string
+          descripcion?: string
+          es_referencia?: boolean
+          id?: string
+          nombre?: string
+          publicada?: boolean
+          publicada_en?: string | null
+          referencia_normativa?: string
+          version?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string
@@ -206,6 +511,16 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: number
       }
+      aplicar_plantilla_contable: {
+        Args: { _empresa_id: string; _plantilla_id: string }
+        Returns: number
+      }
+      clasificacion_por_clase: {
+        Args: { _c: string }
+        Returns: Database["public"]["Enums"]["clasificacion_financiera"]
+      }
+      codigo_cuenta_valido: { Args: { _c: string }; Returns: boolean }
+      es_contador: { Args: { _empresa_id: string }; Returns: boolean }
       es_miembro: { Args: { _empresa_id: string }; Returns: boolean }
       has_role: {
         Args: {
@@ -214,10 +529,30 @@ export type Database = {
         }
         Returns: boolean
       }
+      naturaleza_sugerida: {
+        Args: { _c: string }
+        Returns: Database["public"]["Enums"]["naturaleza_cuenta"]
+      }
     }
     Enums: {
       app_role: "admin"
+      clasificacion_financiera:
+        | "activo"
+        | "pasivo"
+        | "patrimonio"
+        | "ingresos"
+        | "gastos"
+        | "costos_ventas"
+        | "costos_produccion"
+      informe_financiero:
+        | "balance_general"
+        | "estado_resultados"
+        | "flujo_efectivo"
+      naturaleza_cuenta: "debito" | "credito"
+      nivel_cuenta: "clase" | "grupo" | "cuenta" | "subcuenta" | "auxiliar"
+      origen_cuenta: "plantilla" | "manual" | "importacion"
       perfil_empresa: "contador" | "revisor_fiscal"
+      tipo_cuenta: "financiera" | "orden"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -346,7 +681,25 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["admin"],
+      clasificacion_financiera: [
+        "activo",
+        "pasivo",
+        "patrimonio",
+        "ingresos",
+        "gastos",
+        "costos_ventas",
+        "costos_produccion",
+      ],
+      informe_financiero: [
+        "balance_general",
+        "estado_resultados",
+        "flujo_efectivo",
+      ],
+      naturaleza_cuenta: ["debito", "credito"],
+      nivel_cuenta: ["clase", "grupo", "cuenta", "subcuenta", "auxiliar"],
+      origen_cuenta: ["plantilla", "manual", "importacion"],
       perfil_empresa: ["contador", "revisor_fiscal"],
+      tipo_cuenta: ["financiera", "orden"],
     },
   },
 } as const

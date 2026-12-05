@@ -1,0 +1,7 @@
+C1 auxiliar sin hijas se apunta a sí mismo: (400, '{"code":"P0001","details":null,"hint":null,"message":"Ciclo en la jerarquía: la cuenta 1105050199 no puede ser su propia cuenta superior"}')
+C2 cuenta 1105 bajo su nieta 11050501: (400, '{"code":"P0001","details":null,"hint":null,"message":"Ciclo en la jerarquía: la cuenta 1105 no puede depender de una de sus propias subcuentas"}')
+C3 subcuenta 110505 bajo su hija 11050501: (400, '{"code":"P0001","details":null,"hint":null,"message":"Ciclo en la jerarquía: la cuenta 110505 no puede depender de una de sus propias subcuentas"}')
+C4 auxiliar 11050501 bajo su hija 11050501001: (400, '{"code":"P0001","details":null,"hint":null,"message":"Ciclo en la jerarquía: la cuenta 11050501 no puede depender de una de sus propias subcuentas"}')
+C5 crear cuenta nueva apuntando a sí misma: (400, '{"code":"P0001","details":null,"hint":null,"message":"Ciclo en la jerarquía: la cuenta 110505020 no puede ser su propia cuenta superior"}')
+C6 cambio válido sin ciclo (nombre): 200
+C7 jerarquía intacta: (200, [{'codigo': '1105', 'cuenta_superior_id': '89439d56-7726-45d4-af67-6cc97e8ca08e'}, {'codigo': '110505', 'cuenta_superior_id': 'dc626244-7eee-4d31-ae61-1dc1e75b5aaf'}, {'codigo': '11050501', 'cuenta_superior_id': '33f229f7-9aef-41b0-b385-b2bd92532636'}, {'codigo': '11050501001', 'cuenta_superior_id': '0d7903b3-54ff-4cb0-ba2d-87bef1639da3'}, {'codigo': '1105050199', 'cuenta_superior_id': '33f229f7-9aef-41b0-b385-b2bd92532636'}])

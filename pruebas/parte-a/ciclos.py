@@ -1,0 +1,11 @@
+# Pruebas de prevención de ciclos (refuerzo). Ejecutar después de pruebas.py
+exec(open("pruebas.py").read().split("out=[]")[0])
+def L(k,v): print(f"{k}: {v}",flush=True)
+c1105=idc(A,"1105"); s=idc(A,"110505"); a8=idc(A,"11050501"); a11=idc(A,"11050501001"); a10=idc(A,"1105050199")
+L("C1 auxiliar sin hijas se apunta a sí mismo",upd("contador",f"cuentas_contables?id=eq.{a10}",{"cuenta_superior_id":a10}))
+L("C2 cuenta 1105 bajo su nieta 11050501",upd("contador",f"cuentas_contables?id=eq.{c1105}",{"cuenta_superior_id":a8}))
+L("C3 subcuenta 110505 bajo su hija 11050501",upd("admin",f"cuentas_contables?id=eq.{s}",{"cuenta_superior_id":a8}))
+L("C4 auxiliar 11050501 bajo su hija 11050501001",upd("admin",f"cuentas_contables?id=eq.{a8}",{"cuenta_superior_id":a11}))
+L("C5 crear cuenta nueva apuntando a sí misma",ins("contador",{**row(A,"110505020",None),"id":"cccccccc-0000-4000-8000-000000000001","cuenta_superior_id":"cccccccc-0000-4000-8000-000000000001"}))
+L("C6 cambio válido sin ciclo (nombre)",upd("contador",f"cuentas_contables?id=eq.{a10}",{"nombre":"Aux 10 renombrado"})[0])
+L("C7 jerarquía intacta",get("admin",f"cuentas_contables?id=in.({c1105},{s},{a8},{a11},{a10})&select=codigo,cuenta_superior_id"))

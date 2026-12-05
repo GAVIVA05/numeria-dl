@@ -2,6 +2,10 @@
 - [x] Preparar diseño revisado de Parte A del Plan de cuentas; arquitectura aprobada por Vanessa.
 - [x] Verificar entorno aislado: no hay borradores; construcción detenida por decisión de Vanessa hasta renovación de créditos.
 - [ ] Parte A en construcción dentro del borrador aislado "Parte A — Plan de cuentas (pruebas aisladas)" (créditos renovados: 5,00/día); aplicar al entorno real solo tras pruebas satisfactorias y revisión de Vanessa, sin modificar las cinco tablas existentes.
+- [x] Pruebas de Parte A ejecutadas en borrador aislado (pruebas/parte-a).
+- [x] Verificar plantilla contra Decreto 2650 (pruebas/parte-a/verificacion-puc.md); faltan 14 cuentas y las subcuentas.
+- [x] Documentar mensajes de permisos para Parte B y reforzar prevención de ciclos (probado).
+- [x] Plantilla 1993-ref-2 (2.503 cuentas) cargada y probada en borrador; espera aprobación de Vanessa.
 - [ ] Verificar fuente, versión y cobertura del PUC e informar pruebas individuales, pendientes y consumo consultable; sin Parte B ni publicación.
 - [ ] Después de revisar Parte A y autorizar: Parte B, árbol de cuentas, búsqueda, filtros, creación, edición y desactivación.
 - [ ] Después de revisar Parte B y autorizar: Parte C, carga desde Excel y descarga del catálogo.

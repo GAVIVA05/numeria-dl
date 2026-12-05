@@ -108,3 +108,8 @@ Las reglas que dependen de movimientos reales quedarán pendientes hasta existir
 Estos ajustes encajan en la misma Parte A; no requieren rehacer logo, colores, login ni pantallas existentes. No se han comprado créditos, activado pagos ni publicado. El trabajo de Lovable consume los créditos del plan: no se puede prometer un costo exacto por adelantado. Si requiere compra, suscripción o créditos adicionales, se pedirá autorización antes.
 
 La aprobación de este plan autorizará construir y verificar solo la Parte A. No autorizará Parte B, módulos adicionales ni publicación. Al terminar se entregará el inventario real de tablas y validaciones, junto con resultados y pendientes, para revisión de Vanessa.
+## Requisito para la Parte B: mensajes de permisos
+Cuando un usuario intente una acción sin autorización (crear, editar, desactivar, aplicar plantilla), la pantalla debe mostrar
+un mensaje claro: «No tiene permisos para realizar esta acción en esta empresa». Incluye el caso en que la base de datos
+no cambia ninguna fila sin devolver error (revisor o persona ajena): la pantalla debe detectarlo y avisar.
+No se modifican las reglas de seguridad existentes; el mensaje es solo informativo.
