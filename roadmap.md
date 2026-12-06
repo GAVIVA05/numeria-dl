@@ -1,4 +1,7 @@
 # Tareas
+- [ ] Solicitud actual: habilitar el Plan de cuentas en la aplicación principal (el borrador Parte A ya fue aceptado); conservar autenticación, datos y diseño.
+- [ ] Solicitud actual: terminar Terceros (registro, consulta, edición y desactivación por empresa), primero en el nuevo borrador aislado drft_01m96605q8fcyr6jd34921k3mh; incorporar solo tras pruebas satisfactorias. No publicar por «pueda ser publicado».
+- [ ] Recuperar la plantilla de referencia validada: la estructura existe en principal, pero la consulta del 6-dic-2026 encontró cero plantillas. No aplicar automáticamente a empresas reales.
 - [x] Preparar diseño revisado de Parte A del Plan de cuentas; arquitectura aprobada por Vanessa.
 - [x] Verificar entorno aislado: no hay borradores; construcción detenida por decisión de Vanessa hasta renovación de créditos.
 - [ ] Parte A en construcción dentro del borrador aislado "Parte A — Plan de cuentas (pruebas aisladas)" (créditos renovados: 5,00/día); aplicar al entorno real solo tras pruebas satisfactorias y revisión de Vanessa, sin modificar las cinco tablas existentes.
