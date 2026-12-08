@@ -1,4 +1,5 @@
 # Tareas
+- [ ] Prioridad del 8-dic-2026: terminar únicamente Terceros, reutilizando la estructura ya preparada y verificando registro/lectura/edición/desactivación y permisos con datos aislados; separar el PUC incompleto antes de incorporar. Sin publicación ni compras.
 - [ ] Solicitud actual: habilitar el Plan de cuentas en la aplicación principal (el borrador Parte A ya fue aceptado); conservar autenticación, datos y diseño.
 - [ ] Solicitud actual: terminar Terceros (registro, consulta, edición y desactivación por empresa), primero en el nuevo borrador aislado drft_01m96605q8fcyr6jd34921k3mh; incorporar solo tras pruebas satisfactorias. No publicar por «pueda ser publicado».
 - [ ] Recuperar la plantilla de referencia validada: la estructura existe en principal, pero la consulta del 6-dic-2026 encontró cero plantillas. No aplicar automáticamente a empresas reales.
